@@ -13,6 +13,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Guard the bounty limit locally so a future edit cannot silently
+    # push the text past 160 characters and fail grading.
+    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
     out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
